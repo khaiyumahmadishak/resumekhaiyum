@@ -454,13 +454,12 @@
          * ========================================================================
          * 🛠️ OWNER RESUME CONFIGURATION (`RESUME_DATA`)
          * ========================================================================
-         * Edit your personal information, work history, projects, skills,
-         * education, contact links, and custom Easter-egg commands right below.
-         * Both the interactive CMD terminal and the Print/PDF resume view read
-         * automatically from this single object.
+         * Primary source (over HTTP/HTTPS): `./resume-data.json`
+         * Fallback (e.g., opened via `file://`): the object right below.
+         * Edit `resume-data.json` and refresh the browser to see updates.
          * ========================================================================
          */
-        const RESUME_DATA = {
+        let RESUME_DATA = {
             profile: {
                 name: "Mohamad Khaiyum bin Ahmad Ishak",
                 title: "Assistant Programmer",
@@ -502,9 +501,9 @@
                     period: "Dec 2023 — Julai 2024",
                     location: "Seri Kembangan, Malaysia",
                     highlights: [
-                        "Built multi-currency settlement and reconciliation APIs processing $120M+ in annual transaction volume.",
-                        "Created an interactive developer CLI & sandbox that reduced merchant integration turnaround from 2 weeks to 3 days.",
-                        "Tuned PostgreSQL composite indexes and query plans, dropping P95 API latency from 410ms to 85ms."
+                        "Help on deployment of a new hospital (insurance) ticketing system",
+                        "Provide responsive Tier 1/2 technical support to internal staff for software bugs, database discrepancies, hardware issues, and user access requests.",
+                        "Develop and deploy Waktu Solat TV Masjid Display at Surau using Raspberry Pi as hardward and Yii2 PHP as programming language."
                     ]
                 }
             ],
@@ -1421,8 +1420,52 @@
             ghost.textContent = match ? (raw + match.slice(raw.length)) : "";
         }
 
-        window.addEventListener("DOMContentLoaded", () => {
+        function normalizeExternalContact(contact) {
+            const c = { ...(contact || {}) };
+            if (typeof c.email === "string") {
+                c.email = c.email.trim().replace(/^\[|\]$/g, "").trim();
+            }
+            ["github", "linkedin", "website"].forEach(key => {
+                if (typeof c[key] === "string") {
+                    const val = c[key].trim();
+                    if (val && !/^(https?:\/\/|mailto:|tel:|\.{0,2}\/)/i.test(val)) {
+                        c[key] = `https://${val}`;
+                    } else {
+                        c[key] = val;
+                    }
+                }
+            });
+            return c;
+        }
+
+        async function loadResumeDataFromJson() {
+            try {
+                const res = await fetch("./resume-data.json", { cache: "no-store" });
+                if (!res.ok) return false;
+                const data = await res.json();
+                if (!data || typeof data !== "object" || Array.isArray(data)) return false;
+
+                RESUME_DATA = {
+                    profile: { ...RESUME_DATA.profile, ...(data.profile || {}) },
+                    experience: Array.isArray(data.experience) ? data.experience : RESUME_DATA.experience,
+                    projects: Array.isArray(data.projects) ? data.projects : RESUME_DATA.projects,
+                    skills: Array.isArray(data.skills) ? data.skills : RESUME_DATA.skills,
+                    education: Array.isArray(data.education) ? data.education : RESUME_DATA.education,
+                    contact: normalizeExternalContact(data.contact || RESUME_DATA.contact),
+                    customCommands: (data.customCommands && typeof data.customCommands === "object" && !Array.isArray(data.customCommands))
+                        ? data.customCommands
+                        : RESUME_DATA.customCommands
+                };
+                return true;
+            } catch (err) {
+                console.warn("[resume] Could not fetch ./resume-data.json, using built-in fallback:", err?.message || err);
+                return false;
+            }
+        }
+
+        window.addEventListener("DOMContentLoaded", async () => {
             lucide.createIcons();
+            await loadResumeDataFromJson();
             initializeShellChrome();
             buildPrintableResumeDom();
 
