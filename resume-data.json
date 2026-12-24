@@ -1,0 +1,142 @@
+{
+  "profile": {
+    "name": "Mohamad Khaiyum bin Ahmad Ishak",
+    "title": "Assistant Programmer",
+    "location": "Kuala Lumpur, Malaysia (Open to Remote)",
+    "promptUser": "guest@khaiyum:~$",
+    "statusBadge": "Open to Opportunities",
+    "resumePdfUrl": "",
+    "asciiBanner": "            __ __ __          _                      \n           / //_// /_  ____ _(_)__  ____  ______ ___ \n          / ,<  / __ \\/ __ `/ / / / / / / / __`__\\\n         / /| |/ / / / /_/ / / /_/ / /_/ / / / / / /\n        /_/ |_/_/ /_/\\__,_/_/\\__, /\\__,_/_/ /_/ /_/ \n                            /____/                  ",
+    "summary": [
+      "Versatile Assistant Programmer and IT Support Specialist with 4 years of experience building and maintaining web applications using Laravel, PHP, Java, MySQL, and HTML.",
+      "Proven track record administering mission-critical Loan Management and osTicket IT Helpdesk systems, resolving internal staff tickets promptly, and delivering creative event and poster designs."
+    ]
+  },
+  "experience": [
+    {
+      "role": "Assistant Programmer",
+      "company": "I.Destinasi Sdn. Bhd.",
+      "period": "2024 — Present",
+      "location": "Kuala Lumpur / Remote",
+      "highlights": [
+        "Develop, maintain, and enhance an internal Loan Management System using Laravel, PHP, MySQL, and HTML to keep daily loan workflows reliable and accurate.",
+        "Administer and customize the osTicket IT Helpdesk platform, configuring ticket routing, troubleshooting backend issues, and keeping internal support operations running smoothly.",
+        "Provide responsive Tier 1/2 technical support to internal staff via osTicket—diagnosing software bugs, database discrepancies, hardware issues, and user access requests.",
+        "Maintain legacy and supplementary Java/PHP modules, optimizing MySQL queries and patching defects reported by end users.",
+        "Design promotional posters, banners, and digital visual assets for company events and internal announcements."
+      ]
+    },
+    {
+      "role": "Jr. Software Developer",
+      "company": "Maximum Builders Sdn. Bhd.",
+      "period": "Dec 2023 — Julai 2024",
+      "location": "Seri Kembangan, Malaysia",
+      "highlights": [
+        "Help on deployment of a new hospital (insurance) ticketing system ",
+        "Provide responsive Tier 1/2 technical support to internal staff for software bugs, database discrepancies, hardware issues, and user access requests.",
+        "Develop and deploy Waktu Solat TV Masjid Display at Surau using Raspberry Pi as hardward and Yii2 PHP as programming language."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Waktu Solat TV Masjid Display (former)",
+      "tech": [
+        "Yii2 PHP",
+        "HTML",
+        "CSS",
+        "Javascript",
+        "Docker"
+      ],
+      "description": "Modify and develop Waktu Solat TV Masjid Display system for a surau in Seri Kembangan."
+    }
+  ],
+  "skills": [
+    {
+      "category": "Languages",
+      "items": [
+        {
+          "name": "PHP",
+          "level": 75
+        },
+        {
+          "name": "HTML",
+          "level": 75
+        },
+        {
+          "name": "TypeScript / JavaScript",
+          "level": 60
+        },
+        {
+          "name": "SQL (Mysql)",
+          "level": 70
+        },
+        {
+          "name": "Python",
+          "level": 30
+        }
+      ]
+    },
+    {
+      "category": "Frameworks & Runtime",
+      "items": [
+        {
+          "name": "Laravel",
+          "level": 60
+        },
+        {
+          "name": "Node.js / Fastify / Express",
+          "level": 50
+        },
+        {
+          "name": "Tailwind CSS & Design Systems",
+          "level": 50
+        }
+      ]
+    },
+    {
+      "category": "Cloud & Infrastructure",
+      "items": [
+        {
+          "name": "Docker & Kubernetes",
+          "level": 30
+        }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor Degree in Computer Science (Graphics & Multimedia) with honours",
+      "institution": "Universiti Malaysia Pahang Al-Sultan Abdullah",
+      "year": "2017 — 2022",
+      "details": "Student Representative 2019-2020"
+    },
+    {
+      "degree": "Matriculation Certificate",
+      "institution": "Johor Matriculation College",
+      "year": "2016 — 2017"
+    },
+    {
+      "degree": "Sijil Pelajaran Malaysia",
+      "institution": "SMK TUanku Muhammad",
+      "year": "2011 — 2015"
+    }
+  ],
+  "contact": {
+    "email": "[khaiyumishak@gmail.com]",
+    "phone": "+60 11-3061 1885",
+    "github": "",
+    "linkedin": "https://linkedin.com/in/khaiyum-ahmad-ishak",
+    "website": "khaiyumahmadishak.my",
+    "location": "Kuala Lumpur, Malaysia"
+  },
+  "customCommands": {
+    "sudo hire-me": [
+      "[sudo] password for recruiter: ******** — ACCESS GRANTED ✔",
+      "🚀 Priority hiring protocol engaged! Alex is available for Senior Engineering & Tech Lead discussions.",
+      "Reach out directly via `contact` or click 'Download / Print CV' in the top bar."
+    ],
+    "hobbies": "Playing games, watch movies, hear music",
+    "coffee": "Best coffee is the coffee that makes me awake during work"
+  }
+}
